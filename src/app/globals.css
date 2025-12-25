@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* Note: "Unknown at rule @theme" is a VS Code extension warning for Tailwind v4. It does not affect the build. */
+@theme {
+  --color-cream: #FFF8E7;
+  --color-soft-orange: #FFD1A9;
+  --color-warm-brown: #5D4037;
+  --color-sand: #E6BE8A;
+  --color-sand-dark: #D4A373;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Default Theme (Caramel-ish) */
+:root {
+  --background-start: #FFF8E7;
+  --background-end: #FFD1A9;
+  --color-coffee: #5D4037;
+  --color-text-primary: #5D4037;
+  --color-text-secondary: #8D6E63;
+  --color-accent: #D4A373;
+}
+
+[data-theme='caramel'] {
+  --background-start: #FFF8E7;
+  --background-end: #FFD1A9;
+  --color-coffee: #5D4037;
+  --color-text-primary: #5D4037;
+  --color-text-secondary: #8D6E63;
+  --color-accent: #D4A373;
+}
+
+
+[data-theme='macchiato'] {
+  --background-start: #ECEFF1;
+  --background-end: #CFD8DC;
+  --color-coffee: #3E2723;
+  /* Espresso */
+  --color-text-primary: #263238;
+  --color-text-secondary: #546E7A;
+  --color-accent: #795548;
+}
+
+[data-theme='latte'] {
+  --background-start: #F5F5F5;
+  --background-end: #E0E0E0;
+  --color-coffee: #8D6E63;
+  /* Milky coffee */
+  --color-text-primary: #424242;
+  --color-text-secondary: #757575;
+  --color-accent: #A1887F;
+}
+
+[data-theme='flat-white'] {
+  --background-start: #FFFFFF;
+  --background-end: #F5F5F5;
+  --color-coffee: #A1887F;
+  /* Very light */
+  --color-text-primary: #212121;
+  --color-text-secondary: #616161;
+  --color-accent: #BDBDBD;
+}
+
+/* Apply background to the element with data-theme (main) */
+[data-theme] {
+  background: linear-gradient(to bottom right, var(--background-start), var(--background-end));
+  color: var(--color-text-primary);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Remove conflicting styles from body */
+body {
+  margin: 0;
+  padding: 0;
+}
